@@ -212,7 +212,7 @@ playwright-report/ # Relatório HTML dos testes
 - Node.js LTS;
 - Google Chrome;
 - PowerShell;
-- Git, somente para publicação no GitHub.
+- Git, somente para publicações no GitHub.
 
 ### Passo a passo
 
