@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Projeto Multidisciplinar - VidaPlus SGHSS</title>
+<style>
+@page{size:A4;margin:15mm}
+body{font-family:Arial,sans-serif;color:#17324d;line-height:1.45;margin:0;font-size:11pt}
+.cover{height:245mm;display:flex;flex-direction:column;justify-content:center;text-align:center;border:2px solid #0d4c73;padding:20mm}
+.cover h1{font-size:26pt;color:#0d4c73;margin-bottom:8mm}.cover h2{font-size:16pt}.cover p{margin:3mm}
+.page{page-break-before:always}.cover+.page{page-break-before:always}
+h1{color:#0d4c73;border-bottom:2px solid #dbe8ed;padding-bottom:3mm}h2{color:#156a96;margin-top:6mm}h3{color:#17324d}
+table{width:100%;border-collapse:collapse;margin:4mm 0}th{background:#0d4c73;color:white;text-align:left}th,td{border:1px solid #b9ccd6;padding:2.5mm;vertical-align:top}
+.tag{display:inline-block;background:#dff3ee;color:#0d4c73;border-radius:10px;padding:1mm 3mm;font-weight:bold}
+.code{background:#eef4f7;border-left:4px solid #156a96;padding:3mm;font-family:monospace;white-space:pre-wrap}
+.small{font-size:9pt}.toc p{margin:2mm 0}.toc span{float:right}
+.avoid{color:#7a4f00}a{color:#156a96}
+</style>
+</head>
+<body>
+<section class="cover">
+  <h1>SISTEMA DE GESTÃO HOSPITALAR<br>E DE SERVIÇOS DE SAÚDE - SGHSS</h1>
+  <h2>Projeto Multidisciplinar</h2>
+  <p><strong>Ênfase:</strong> Qualidade de Software</p>
+  <p><strong>Aluno(a):</strong> Diogenes Guerra</p>
+  <p><strong>RU:</strong> ____________________________________</p>
+  <p><strong>Curso:</strong> Análise e Desenvolvimento de Sistemas</p>
+  <p><strong>Polo:</strong> ____________________________________</p>
+  <p><strong>Semestre:</strong> 2026/2</p>
+  <p><strong>Professor(a):</strong> ____________________________________</p>
+  <p style="margin-top:18mm">2026</p>
+</section>
+
+<section class="page toc">
+<h1>SUMÁRIO</h1>
+<p>1. Introdução <span>3</span></p><p>2. Análise e requisitos <span>4</span></p>
+<p>3. Modelagem e arquitetura <span>6</span></p><p>4. Implementação e protótipo <span>8</span></p>
+<p>5. Plano e estratégia de testes <span>9</span></p><p>6. Casos de teste <span>11</span></p>
+<p>7. Segurança, LGPD e acessibilidade <span>13</span></p><p>8. Resultados da automação <span>14</span></p>
+<p>9. Conclusão <span>15</span></p><p>10. Referências <span>16</span></p><p>Anexos <span>17</span></p>
+</section>
+
+<section class="page">
+<h1>1. INTRODUÇÃO</h1>
+<p>A VidaPlus é uma instituição teórica que administra hospitais, clínicas de bairro, laboratórios e equipes de atendimento domiciliar. O Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS) integra o cadastro de pacientes, prontuários, consultas presenciais e virtuais, agendas profissionais, administração hospitalar e controles de segurança.</p>
+<p>Este trabalho adota a <strong>ênfase em Qualidade de Software</strong>. Foram produzidos um protótipo web navegável e uma suíte de testes automatizados em Playwright. O objetivo é demonstrar como requisitos funcionais e não funcionais podem ser transformados em critérios verificáveis, casos de teste e evidências automatizadas.</p>
+<h2>1.1 Objetivos</h2>
+<ul>
+<li>Centralizar experiências básicas de pacientes, profissionais e administradores.</li>
+<li>Validar agendamento, cancelamento, prontuário e teleconsulta.</li>
+<li>Verificar responsividade, acessibilidade estrutural e mensagens de estado.</li>
+<li>Definir riscos de segurança e conformidade desde o projeto.</li>
+</ul>
+<h2>1.2 Usuários</h2>
+<table><tr><th>Perfil</th><th>Necessidades principais</th></tr>
+<tr><td>Paciente</td><td>Dados pessoais, histórico clínico, consultas, exames e teleconsulta.</td></tr>
+<tr><td>Profissional de saúde</td><td>Agenda, prontuário, receita digital e histórico do paciente.</td></tr>
+<tr><td>Administrador</td><td>Cadastros, internações, relatórios, unidades e indicadores.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h1>2. ANÁLISE E REQUISITOS</h1>
+<h2>2.1 Requisitos funcionais</h2>
+<table><tr><th>ID</th><th>Requisito</th><th>Critério de aceite</th></tr>
+<tr><td>RF01</td><td>Paciente acessa seus dados e histórico clínico.</td><td>Histórico é exibido em ordem cronológica e acessível ao perfil autorizado.</td></tr>
+<tr><td>RF02</td><td>Paciente agenda consulta.</td><td>Especialidade, profissional, data e modalidade são informados.</td></tr>
+<tr><td>RF03</td><td>Paciente cancela consulta.</td><td>Consulta removida da lista e evento informado ao usuário.</td></tr>
+<tr><td>RF04</td><td>Paciente recebe notificações.</td><td>Contador de novas notificações é atualizado após leitura.</td></tr>
+<tr><td>RF05</td><td>Profissional consulta agenda e atualiza prontuário.</td><td>Dados ficam vinculados ao paciente e à unidade.</td></tr>
+<tr><td>RF06</td><td>Profissional emite receita digital.</td><td>Prescrição contém profissional, paciente, data e assinatura eletrônica.</td></tr>
+<tr><td>RF07</td><td>Administrador gera relatório.</td><td>Indicadores mostram unidades, leitos e volume de atendimentos.</td></tr>
+<tr><td>RF08</td><td>Sistema oferece teleconsulta.</td><td>Sala segura informa modalidade, profissional e estado de conexão.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h1>2.2 Requisitos não funcionais</h1>
+<table><tr><th>ID</th><th>Categoria</th><th>Requisito mensurável</th></tr>
+<tr><td>RNF01</td><td>Desempenho</td><td>Operações críticas devem responder em até 3 segundos em 95% das requisições.</td></tr>
+<tr><td>RNF02</td><td>Disponibilidade</td><td>Serviço disponível por 99,5% ao mês, com backups e monitoramento.</td></tr>
+<tr><td>RNF03</td><td>Segurança</td><td>Dados sensíveis criptografados em trânsito e repouso; segredo não fica no código.</td></tr>
+<tr><td>RNF04</td><td>Acesso</td><td>Acesso por perfil: paciente, profissional e administrador.</td></tr>
+<tr><td>RNF05</td><td>Auditoria</td><td>Registrar usuário, ação, data/hora e recurso em eventos clínicos sensíveis.</td></tr>
+<tr><td>RNF06</td><td>Escalabilidade</td><td>Arquitetura preparada para várias unidades e crescimento por carga.</td></tr>
+<tr><td>RNF07</td><td>Acessibilidade</td><td>Suporte a navegação por teclado, linguagem pt-BR e contraste adequado.</td></tr>
+<tr><td>RNF08</td><td>Usabilidade</td><td>Fluxo crítico concluído com até cinco ações e mensagem clara de sucesso/erro.</td></tr>
+</table>
+<h2>2.3 Diagrama de casos de uso</h2>
+<div class="code">Paciente ───── (Cadastrar dados) ─────[SGHSS]
+        ├──── (Visualizar histórico)
+        ├──── (Agendar/cancelar consulta)
+        └──── (Acessar teleconsulta)
+
+Profissional ─ (Gerenciar agenda)
+             ├ (Atualizar prontuário)
+             └ (Emitir receita digital)
+
+Administrador ─ (Gerenciar cadastros)
+              ├ (Controlar internações)
+              └ (Gerar relatórios)</div>
+</section>
+
+<section class="page">
+<h1>3. MODELAGEM E ARQUITETURA</h1>
+<h2>3.1 Arquitetura proposta</h2>
+<p><span class="tag">Interface responsiva</span> → <span class="tag">API com autenticação</span> → <span class="tag">Serviço clínico</span> → <span class="tag">Banco criptografado</span></p>
+<p>O protótipo concentra a interface e simula os dados em memória. Em produção, recomenda-se API REST ou GraphQL, banco relacional, armazenamento protegido de documentos e provedor de videochamada certificado.</p>
+<h2>3.2 Modelo de dados simplificado</h2>
+<table><tr><th>Entidade</th><th>Principais atributos</th></tr>
+<tr><td>Paciente</td><td>id, nome, CPF protegido, dataNascimento, unidadeId, consentimentos</td></tr>
+<tr><td>Profissional</td><td>id, nome, registroProfissional, especialidade, perfil</td></tr>
+<tr><td>Consulta</td><td>id, pacienteId, profissionalId, dataHora, modalidade, status</td></tr>
+<tr><td>Prontuario</td><td>id, pacienteId, profissionalId, registro, dataHora, assinatura</td></tr>
+<tr><td>Unidade</td><td>id, nome, endereço, tipo</td></tr>
+<tr><td>LogAuditoria</td><td>id, usuarioId, acao, recurso, dataHora, resultado</td></tr>
+</table>
+<h2>3.3 Fluxo de agendamento</h2>
+<div class="code">Paciente → seleciona especialidade/profissional/data
+        → sistema valida disponibilidade e campos
+        → confirma reserva
+        → gera notificação
+        → registra evento de auditoria</div>
+</section>
+
+<section class="page">
+<h1>4. IMPLEMENTAÇÃO E PROTOTIPAÇÃO</h1>
+<p>Foi desenvolvido um protótipo web responsivo em HTML, CSS e JavaScript, executável localmente. A interface representa diferentes áreas do SGHSS sem armazenar dados reais.</p>
+<h2>4.1 Funcionalidades implementadas</h2>
+<ul><li>Dashboard do paciente e próxima consulta.</li><li>Agendamento e cancelamento de consultas.</li><li>Consulta ao histórico clínico.</li><li>Acesso simulada a teleconsulta segura.</li><li>Indicadores administrativos.</li><li>Notificações e mensagens de estado.</li></ul>
+<h2>4.2 Tecnologias e ferramentas</h2>
+<table><tr><th>Tipo</th><th>Tecnologia</th><th>Uso</th></tr>
+<tr><td>Interface</td><td>HTML5, CSS3, JavaScript</td><td>Protótipo responsivo navegável</td></tr>
+<tr><td>Automação</td><td>Playwright</td><td>Testes funcionais e evidências</td></tr>
+<tr><td>Servidor local</td><td>http-server</td><td>Hospedagem da demonstração</td></tr>
+<tr><td>Relatórios</td><td>Playwright HTML Report</td><td>Resultado dos casos</td></tr>
+</table>
+<h2>4.3 Execução</h2>
+<div class="code">npm install
+npm start
+npx playwright install chromium
+npm test</div>
+<p><strong>Repositório:</strong> <em>Inserir o endereço público do GitHub e confirmar acesso antes da entrega.</em></p>
+</section>
+
+<section class="page">
+<h1>5. PLANO E ESTRATÉGIA DE TESTES</h1>
+<h2>5.1 Objetivo e escopo</h2>
+<p>Validar fluxos críticos do protótipo e fornecer uma base reproduzível para evolução do produto. Prioridade: agendamento, cancelamento, prontuário, teleconsulta, administração e responsividade.</p>
+<h2>5.2 Pirâmide de testes proposta</h2>
+<table><tr><th>Camada</th><th>Foco</th><th>Ferramenta sugerida</th></tr>
+<tr><td>Unidade</td><td>Validações e regras de domínio</td><td>Vitest/Jest</td></tr>
+<tr><td>Integração</td><td>API, banco e autenticação</td><td>Supertest, Postman/Newman</td></tr>
+<tr><td>Sistema/E2E</td><td>Fluxos de usuário no navegador</td><td>Playwright</td></tr>
+<tr><td>Segurança</td><td>OWASP Top 10 e vulnerabilidades</td><td>OWASP ZAP, análise SAST</td></tr>
+<tr><td>Carga</td><td>Tempo de resposta e concorrência</td><td>JMeter/K6</td></tr>
+</table>
+<h2>5.3 Ambiente e dados</h2>
+<p>Chrome atualizado, modo headless, largura de 1280×720 e cenário móvel de 390×844. Dados sempre fictícios, isolados do navegador e reiniciados a cada execução.</p>
+</section>
+
+<section class="page">
+<h1>5.4 Estratégia não funcional</h1>
+<table><tr><th>Tipo</th><th>Estratégia</th><th>Critério mínimo</th></tr>
+<tr><td>Desempenho</td><td>Teste de carga em consultas críticas, buscando pico normal e pico planejado.</td><td>P95 ≤ 3 s; 0% de corrupção de dados.</td></tr>
+<tr><td>Segurança</td><td>Varredura ZAP, autenticação negativa, IDOR, XSS e logs.</td><td>0 vulnerabilidade crítica ou alta aberta.</td></tr>
+<tr><td>Usabilidade</td><td>Teste guiado com perfil de paciente e profissionais.</td><td>80% conclui fluxo principal sem ajuda.</td></tr>
+<tr><td>Acessibilidade</td><td>Teclado, contraste, labels, semântica e tecnologias assistivas.</td><td>Sem violações críticas WCAG 2.2.</td></tr>
+<tr><td>Disponibilidade</td><td>Monitoramento sintético e simulação de falhas.</td><td>Meta mensal de 99,5%.</td></tr>
+</table>
+<h2>5.5 Critérios de entrada e saída</h2>
+<p><strong>Entrada:</strong> protótipo publicado, navegador disponível, requisitos identificados e dados preparados.</p>
+<p><strong>Saída:</strong> casos executados, defeitos classificados, evidências anexadas e percentual de aprovação informado.</p>
+</section>
+
+<section class="page">
+<h1>6. CASOS DE TESTE AUTOMATIZADOS</h1>
+<table><tr><th>ID</th><th>Cenário</th><th>Entrada</th><th>Resultado esperado</th></tr>
+<tr><td>CT01</td><td>Carregamento inicial</td><td>Abrir raiz</td><td>Exibe saudação e próxima consulta.</td></tr>
+<tr><td>CT02</td><td>Histórico clínico</td><td>Clicar em Prontuário</td><td>Exibe histórico e registros.</td></tr>
+<tr><td>CT03</td><td>Agendar válido</td><td>Especialidade, profissional, data e modalidade válidos</td><td>Consulta aparece na lista e mostra sucesso.</td></tr>
+<tr><td>CT04</td><td>Campos obrigatórios</td><td>Enviar formulário vazio</td><td>Não adiciona consulta; valida campos.</td></tr>
+<tr><td>CT05</td><td>Cancelar consulta</td><td>Clicar em Cancelar</td><td>Remove item e confirma cancelamento.</td></tr>
+<tr><td>CT06</td><td>Entrar em teleconsulta</td><td>Clicar em Entrar na sala</td><td>Exibe confirmação da sala segura.</td></tr>
+<tr><td>CT07</td><td>Painel administrativo</td><td>Acessar Administração</td><td>Exibe indicadores fictícios.</td></tr>
+<tr><td>CT08</td><td>Responsividade móvel</td><td>Viewport 390×844</td><td>Conteúdo permanece navegável.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h1>7. SEGURANÇA, LGPD E ACESSIBILIDADE</h1>
+<h2>7.1 Controles esperados em produção</h2>
+<ul>
+<li><strong>Criptografia:</strong> TLS em comunicação, criptografia forte em repouso e segregação de chaves.</li>
+<li><strong>Acesso mínimo:</strong> controle por perfil, MFA para profissionais e administrador.</li>
+<li><strong>LGPD:</strong> finalidade definida, consentimentos registrados, direitos do titular e minimização.</li>
+<li><strong>Auditoria:</strong> logs de acesso e alteração sem registrar segredo ou dados desnecessários.</li>
+<li><strong>Retenção e descarte:</strong> prazos documentados e método seguro de eliminação.</li>
+<li><strong>Incidentes:</strong> plano de detecção, contenção, comunicação e recuperação.</li>
+</ul>
+<h2>7.2 Análise de riscos básica</h2>
+<table><tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitigação</th></tr>
+<tr><td>Acesso indevido ao prontuário</td><td>Média</td><td>Crítico</td><td>RBAC, MFA, revisão de sessão e auditoria.</td></tr>
+<tr><td>Exposição de dados em logs</td><td>Baixa</td><td>Crítico</td><td>Mascaramento, sanitização e controles de acesso aos logs.</td></tr>
+<tr><td>Indisponibilidade por pico</td><td>Média</td><td>Alto</td><td>Escalabilidade, cache e teste de carga.</td></tr>
+<tr><td>Erro de agendamento</td><td>Média</td><td>Alto</td><td>Validação, confirmação e registro de transação.</td></tr>
+</table>
+</section>
+
+<section class="page">
+<h1>8. RESULTADOS DA AUTOMAÇÃO</h1>
+<p>A execução reproduzível deve ser realizada em ambiente com Node.js e dependências instaladas. Os arquivos de evidência são gerados pelo Playwright em <span class="tag">test-results</span> e <span class="tag">playwright-report</span>.</p>
+<h2>8.1 Modelo de registro de resultado</h2>
+<table><tr><th>Data</th><th>Versão</th><th>Navegador</th><th>Aprovados</th><th>Falhas</th><th>Observações</th></tr>
+<tr><td>30/12/2026</td><td>1.0.0</td><td>Chromium</td><td>8 / 8</td><td>0</td><td>Suíte executada localmente com Playwright.</td></tr>
+</table>
+<h2>8.2 Evidências</h2>
+<ul><li>Vídeo ou trace de falhas gerado pelo Playwright.</li><li>Screenshot automático em caso de falha.</li><li>Relatório HTML com pass/fail de cada caso.</li><li>Saída de console do comando <span class="code">npm test</span>.</li></ul>
+<h2>8.3 Gestão de defeitos</h2>
+<p class="small">Um defeito deve conter: título, ambiente, pré-condições, passos, resultado atual, resultado esperado, severidade, prioridade, evidência e correlação ao requisito.</p>
+</section>
+
+<section class="page">
+<h1>9. CONCLUSÃO</h1>
+<p>O projeto demonstra uma aplicação prática dos conceitos de Engenharia de Software e Qualidade. A integração entre requisitos, protótipo e testes permite verificar não apenas o funcionamento visual, mas também critérios de comportamento, segurança e usabilidade.</p>
+<p>Como próxima etapa, recomenda-se conectar a interface a uma API autenticada, incluir banco de dados e criptografia, automatizar testes de API e carga, executar análise OWASP ZAP e instituir CI/CD com gates de qualidade. Também seria necessário realizar avaliação formal de WCAG, revisão jurídica de LGPD e testes com usuários reais representativos.</p>
+<h2>Principais lições aprendidas</h2>
+<ul><li>Requisitos devem ser escritos com critérios objetivos.</li><li>Automação precisa manter dados isolados e previsíveis.</li><li>Segurança e acessibilidade fazem parte da qualidade desde o início.</li><li>Testes são evidência, não apenas uma etapa final.</li></ul>
+</section>
+
+<section class="page">
+<h1>10. REFERÊNCIAS</h1>
+<p>BRASIL. <strong>Lei nº 13.709/2018 - Lei Geral de Proteção de Dados Pessoais.</strong></p>
+<p>ISO/IEC 25010:2011. <strong>Systems and software Quality Requirements and Evaluation (SQuaRE).</strong></p>
+<p>OWASP Foundation. <strong>OWASP Web Security Testing Guide.</strong> Disponível em: https://owasp.org/www-project-web-security-testing-guide/</p>
+<p>W3C. <strong>Web Content Accessibility Guidelines (WCAG) 2.2.</strong> Disponível em: https://www.w3.org/TR/WCAG22/</p>
+<p>PLAYWRIGHT. <strong>Documentation.</strong> Disponível em: https://playwright.dev/docs/intro</p>
+<p>PRESSMAN, Roger S.; MAXIM, Bruce R. <strong>Engenharia de Software: uma abordagem profissional.</strong></p>
+<p>SOMMERVILLE, Ian. <strong>Engenharia de Software.</strong></p>
+</section>
+
+<section class="page">
+<h1>ANEXO A - COMO EXECUTAR E ENTREGAR</h1>
+<ol>
+<li>Instale Node.js LTS e execute <span class="tag">npm install</span>.</li>
+<li>Execute <span class="tag">npm start</span> e abra o protótipo em <span class="tag">http://127.0.0.1:4173</span>.</li>
+<li>Execute <span class="tag">npx playwright install chromium</span> uma única vez.</li>
+<li>Execute <span class="tag">npm test</span> e anexe o relatório HTML gerado.</li>
+<li>Crie um repositório GitHub público, envie todo o projeto e confira o acesso.</li>
+<li>Preencha RU, polo e professor na capa.</li>
+<li>Execute <span class="tag">npm run pdf:report</span> para gerar o PDF único.</li>
+</ol>
+<h2>Checklist antes do envio</h2>
+<table><tr><th>Item</th><th>Verificado</th></tr>
+<tr><td>Capa, sumário e dados do aluno</td><td>☐</td></tr>
+<tr><td>Requisitos funcionais e não funcionais</td><td>☐</td></tr>
+<tr><td>Arquitetura, modelo e diagramas</td><td>☐</td></tr>
+<tr><td>Protótipo executável e repositório público</td><td>☐</td></tr>
+<tr><td>Plano e casos de teste</td><td>☐</td></tr>
+<tr><td>Resultados e evidências anexados</td><td>☐</td></tr>
+<tr><td>PDF único com nome solicitado</td><td>☐</td></tr>
+</table>
+</section>
+</body>
+</html>

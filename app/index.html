@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidaPlus SGHSS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">V+</div>
+        <div><strong>VidaPlus</strong><small>SGHSS</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="inicio"><span>⌂</span> Início</button>
+        <button class="nav-item" data-view="agendamento"><span>◷</span> Consultas</button>
+        <button class="nav-item" data-view="prontuario"><span>▤</span> Prontuário</button>
+        <button class="nav-item" data-view="teleconsulta"><span>◉</span> Teleconsulta</button>
+        <button class="nav-item" data-view="administracao"><span>⚙</span> Administração</button>
+      </nav>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">DG</div>
+        <div><strong>Diogenes G.</strong><small>Paciente</small></div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Área do paciente</p>
+          <h1 id="page-title">Olá, Diogenes</h1>
+        </div>
+        <button class="icon-button" id="notification-button" aria-label="Notificações">◌<span class="badge" id="notification-count">2</span></button>
+      </header>
+
+      <section id="view-inicio" class="view active">
+        <article class="hero">
+          <div>
+            <p class="eyebrow">Próxima consulta</p>
+            <h2>Cardiologia</h2>
+            <p>Dr. Carlos Souza · 08/01/2027 às 14:30</p>
+            <button class="primary" data-go="teleconsulta">Acessar atendimento</button>
+          </div>
+          <div class="heart" aria-label="Ilustração de cuidado">♥</div>
+        </article>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-head"><h3>Próximos agendamentos</h3><button class="link" data-go="agendamento">Ver todos</button></div>
+            <ul class="appointment-list" id="home-appointments"></ul>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>Meu prontuário</h3><button class="link" data-go="prontuario">Abrir</button></div>
+            <div class="metric-grid">
+              <div><span>Pressão</span><strong>120/80</strong></div>
+              <div><span>Peso</span><strong>78 kg</strong></div>
+              <div><span>Exames</span><strong>3 novos</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-agendamento" class="view">
+        <div class="grid two form-layout">
+          <article class="card">
+            <h2>Agendar consulta</h2>
+            <form id="appointment-form">
+              <label>Especialidade
+                <select id="specialty" required>
+                  <option value="">Selecione</option>
+                  <option>Cardiologia</option><option>Clínica Geral</option><option>Dermatologia</option>
+                </select>
+              </label>
+              <label>Profissional
+                <select id="professional" required>
+                  <option value="">Selecione</option>
+                  <option>Dr. Carlos Souza</option><option>Dra. Ana Lima</option><option>Dr. Paulo Reis</option>
+                </select>
+              </label>
+              <label>Data
+                <input id="date" type="date" required>
+              </label>
+              <label>Modalidade
+                <select id="modality" required>
+                  <option>Presencial</option><option>Teleconsulta</option>
+                </select>
+              </label>
+              <button class="primary" type="submit">Confirmar agendamento</button>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Meus agendamentos</h2>
+            <ul class="appointment-list" id="appointments"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-prontuario" class="view">
+        <article class="card">
+          <h2>Histórico clínico</h2>
+          <div class="timeline">
+            <div><time>20/12/2026</time><strong>Consulta de cardiologia</strong><p>Paciente orientado sobre dieta e atividade física.</p></div>
+            <div><time>10/12/2026</time><strong>Exame de sangue</strong><p>Colesterol em faixa de atenção.</p></div>
+            <div><time>02/11/2026</time><strong>Consulta geral</strong><p>Pressão arterial dentro da referência.</p></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-teleconsulta" class="view">
+        <article class="tele-card">
+          <div class="video-placeholder"><div class="doctor-avatar">CS</div><span>Sala segura · Encriptada</span></div>
+          <div class="tele-info">
+            <p class="eyebrow">Teleconsulta</p><h2>Dr. Carlos Souza</h2>
+            <p>Cardiologia · Atendimento às 14:30</p>
+            <button class="primary" id="enter-room">Entrar na sala</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-administracao" class="view">
+        <div class="metric-grid admin-metrics">
+          <div><span>Pacientes ativos</span><strong>12.480</strong></div>
+          <div><span>Leitos ocupados</span><strong>68%</strong></div>
+          <div><span>Consultas hoje</span><strong>143</strong></div>
+          <div><span>Incidentes</span><strong>2</strong></div>
+        </div>
+        <article class="card"><h2>Relatório administrativo</h2><p>Visão resumida das unidades VidaPlus. Dados fictícios usados para protótipo.</p></article>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
